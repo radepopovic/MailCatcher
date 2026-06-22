@@ -1,0 +1,15 @@
+# Standalone run: `docker compose up`. SMTP on host :1026, HTTP API + viewer on host :8026
+# (same host ports as the JMP Mailpit, so the backend's email_provider + Playwright's
+# MAILPIT_BASE_URL work unchanged).
+services:
+  mailcatcher:
+    build: .
+    image: mailcatcher:local
+    restart: unless-stopped
+    ports:
+      - "1026:1025" # SMTP
+      - "8026:8025" # HTTP API + viewer
+    environment:
+      MC_MAX_MESSAGES: "5000"
+      MC_LOG_LEVEL: "info"
+      MC_LOG_PRETTY: "false"

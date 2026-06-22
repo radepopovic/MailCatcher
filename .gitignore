@@ -1,0 +1,12 @@
+# Compiled binary
+/mailcatcher
+
+# Go
+*.test
+*.out
+/dist/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
