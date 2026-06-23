@@ -49,8 +49,3 @@ jobs:
             VERSION=${{ github.ref_type == 'tag' && github.ref_name || 'main' }}
             BUILD_DATE=${{ github.event.repository.updated_at }}
             GIT_COMMIT=${{ github.sha }}
-
-      - name: Make package public
-        run: gh api --method PATCH /user/packages/container/mailcatcher -f visibility=public
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
