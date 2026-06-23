@@ -27,9 +27,16 @@ go build -o mailcatcher . && ./mailcatcher serve
 
 # Docker (host :1026 SMTP, :8026 HTTP — same ports as the JMP Mailpit)
 docker compose up
+
+# Pre-built image (GHCR)
+docker run -d --name mailcatcher \
+  -p 1026:1025 -p 8026:8025 \
+  ghcr.io/radepopovic/mailcatcher:latest
 ```
 
 Open the viewer at <http://localhost:8026/>.
+
+Published images: `ghcr.io/radepopovic/mailcatcher` (`:latest` tracks `main`; version tags on `v*` releases).
 
 ### Configuration
 
